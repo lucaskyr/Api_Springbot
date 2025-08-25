@@ -1,0 +1,28 @@
+@url = https://g5x5xnsf-8080.brs.devtunnels.ms/aluno
+
+POST {{url}}
+Content-Type: application/json
+
+{
+  "id": 1,
+  "nome": "isa",
+  "idade": 20
+}
+
+###
+GET {{url}}
+
+
+###
+PUT  {{url}}/1
+Content-Type: application/json
+
+{
+  "idade":21
+}
+
+###
+DELETE {{url}}/1
+
+###
+GET {{url}}/1
