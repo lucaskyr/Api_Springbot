@@ -1,28 +1,28 @@
-@url = https://g5x5xnsf-8080.brs.devtunnels.ms/aluno
-
-POST {{url}}
-Content-Type: application/json
-
-{
-  "id": 1,
-  "nome": "isa",
-  "idade": 20
-}
+@url = https://g5x5xnsf-8080.brs.devtunnels.ms/alunos
 
 ###
 GET {{url}}
 
-
 ###
-PUT  {{url}}/1
+POST {{url}}
 Content-Type: application/json
 
 {
-  "idade":21
+  "nome": "isabella",
+  "idade": 23
 }
 
 ###
-DELETE {{url}}/1
+PUT  {{url}}/5
+Content-Type: application/json
+
+{
+  "nome": "isabella",
+  "idade":22
+}
 
 ###
-GET {{url}}/1
+DELETE {{url}}/7
+
+###
+GET {{url}}/2

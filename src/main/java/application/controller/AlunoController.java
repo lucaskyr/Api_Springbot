@@ -1,11 +1,6 @@
 package application.controller;
 
-import java.util.Optional;
-
-
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -14,57 +9,42 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
 
-import application.repository.AlunoRepository;
-import application.model.Aluno;
+import application.service.AlunoService;
+import application.record.AlunoDTO;
+import application.record.AlunoInsertDTO;
 
 @RestController
-@RequestMapping("/aluno")
-
+@RequestMapping("/alunos")
 public class AlunoController {
+
     @Autowired
-    private AlunoRepository alunoRepo;
+    private AlunoService alunoService;
 
     @PostMapping
-    public Aluno insert(@RequestBody Aluno novoAluno){
-        return alunoRepo.save(novoAluno);
+    public AlunoDTO insert(@RequestBody AlunoInsertDTO novoAluno){
+        return alunoService.insert(novoAluno);
     }
 
     @GetMapping("/{id}")
-    public Aluno getOne(@PathVariable long id){
-        Optional<Aluno> resultado = alunoRepo.findById(id);
-        if (resultado.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Aluno nao encontrado");
-
-        }
-        return resultado.get();
+    public AlunoDTO getOne(@PathVariable long id){
+        return alunoService.getOne(id);
+        
     }
 
     @GetMapping
-    public Iterable<Aluno>getAll(){
-        return alunoRepo.findAll();
+    public Iterable<AlunoDTO>getAll(){
+        return alunoService.getAll();
     }
 
     @PutMapping("/{id}")
-    public Aluno update(@PathVariable long id, @RequestBody Aluno novoDados){
-        Optional<Aluno> resultado = alunoRepo.findById(id);
-        if (resultado.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"aluno nao encontrado");
-        }
-        Aluno alunoExistente = resultado.get();
-        alunoExistente.setNome(novoDados.getNome());
-        alunoExistente.setIdade(novoDados.getIdade());
-        
-        return alunoRepo.save(alunoExistente);
+    public AlunoDTO update(@PathVariable long id, @RequestBody AlunoInsertDTO dadosAluno){
+        return alunoService.update(id, dadosAluno);
     }
 
     @DeleteMapping("/{id}")
     public void remove(@PathVariable long id){
-        if (!alunoRepo.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"aluno nao encontrado");
-        }
-        alunoRepo.deleteById(id);
+        alunoService.delete(id);
     }
     
 }
