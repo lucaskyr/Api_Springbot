@@ -18,11 +18,11 @@ Content-Type: application/json
 
 {
   "nome": "isabella",
-  "idade":22
+  "idade":25
 }
 
 ###
-DELETE {{url}}/7
+DELETE {{url}}/4
 
 ###
-GET {{url}}/2
+GET {{url}}/8
